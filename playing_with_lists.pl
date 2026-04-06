@@ -231,7 +231,29 @@ splitter([H|T], N, [H|L1], Rest):-
     N > 0,
     N1 is N - 1,
     splitter(T, N1, L1, Rest).
-  
+
+% Extract a slice from a list.
+
+slice([], _, _, []).
+
+slice(List, START, END, Slice):-
+    slicer(List, START, END, 1, Slice).
+
+slicer([], _, _, _, []).
+
+slicer([H|T], START, END, Acc, [H|Slice]):-
+    Acc >= START,
+    Acc =< END,
+    Acc1 is Acc + 1,
+    slicer(T, START, END, Acc1, Slice).
+
+slicer([_|T], START, END, Acc, Slice):-
+    Acc < START,
+    Acc1 is Acc + 1,
+    slicer(T, START, END, Acc1, Slice).
+
+slicer(_, _, END, Acc, []):-
+    Acc > END.
     
 
     
