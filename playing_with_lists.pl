@@ -141,7 +141,6 @@ decompress([H|T], R):-
     write("appending "), write(Decompressed), write(" to "), write(R1),nl,
     append(Decompressed, R1, R).
 
-	
 decompressor([0, _], []).
 
 decompressor(H, [H]):-
@@ -169,7 +168,69 @@ countel(H, [H|T], N, Rest):-
 countel(H, [H1|T], 1, [H1|T]):-
     H \= H1.
 
+% duplicate elements of a list
+
+dupl([], []).
+dupl([H|T], [H, H|R]):-
+    dupl(T, R).
+
+% duplicate elements of a list given a number of times
+
+dupli([], N, []):-
+    N > 0.
+dupli([H|T], N, R):-
+   dupli(T, N, R1),
+   duplicate_element(H, N, DuplicatedEl),
+   append(DuplicatedEl, R1, R).
+
+duplicate_element(_, 0, []).
+
+duplicate_element(H, N, [H|R]):-
+    N >= 1,
+    N1 is N - 1,
+    duplicate_element(H, N1, R).
+   
+
+% drop every n-th element from the list
+drop([], _, []).
+
+drop(List, N, R):-
+    drop_elements(List, N, 1, R).
+
+drop_elements([], _, _, []).
+
+drop_elements([H|T], N, I, [H|R]):-
+    \+ I = N,
+    I1 is I +1,
+    drop_elements(T, N, I1, R).
+
+drop_elements([_|T], N, I, R):-
+    N = I,
+    I1 = 1,
+    drop_elements(T, N, I1, R).
+
+
     
+% Split a list into two parts; the length of the first part is given.
+
+split([], _, [], []).
+split(List, N, L1, Rest):-
+    splitter(List, N, L1, Rest).
+
+splitter([], N, [], []):-
+    N = 0.
+
+/*
+splitter([], N, [], []).
+*/
+
+splitter([H|T], N, [], [H|T]):-
+    N = 0.
+
+splitter([H|T], N, [H|L1], Rest):-
+    N > 0,
+    N1 is N - 1,
+    splitter(T, N1, L1, Rest).
   
     
 
